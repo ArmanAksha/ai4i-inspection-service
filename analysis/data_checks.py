@@ -5,30 +5,11 @@ Needs pandas and numpy. No model is trained here.
 """
 import sys
 
-import numpy as np
 import pandas as pd
 
+from metrics import TARGET, recall_at_budget
+
 MODES = ["TWF", "HDF", "PWF", "OSF", "RNF"]
-TARGET = "Machine failure"
-MACHINES, BUDGET, SHIFTS, SEED = 200, 10, 2000, 42
-
-
-def recall_at_budget(rows: pd.DataFrame, score: pd.Series) -> tuple[float, float]:
-    """Pooled recall and precision over simulated shifts.
-
-    One shift is 200 rows drawn without replacement. The 10 highest scores
-    are inspected. Ties are broken at random.
-    """
-    rng = np.random.default_rng(SEED)
-    y = rows[TARGET].to_numpy()
-    s = score.to_numpy(dtype=float)
-    caught = failures = 0
-    for _ in range(SHIFTS):
-        idx = rng.choice(len(rows), MACHINES, replace=False)
-        order = np.lexsort((rng.random(MACHINES), -s[idx]))
-        caught += y[idx[order[:BUDGET]]].sum()
-        failures += y[idx].sum()
-    return caught / failures, caught / (SHIFTS * BUDGET)
 
 
 def main(path: str) -> None:

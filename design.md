@@ -2,7 +2,7 @@
 
 **AI Systems Architecture and MLOps, Assignment 1 (Week 2).** Design only. No model, API or deployment is submitted at this stage.
 
-**Team:** Araylym Zheksembay, Kairkhan Kanapiyev, Arman Akshaganov, Kamila Karbayeva. [Check the Latin spelling of each name against official documents, then delete this note]
+**Team:** Araylym Zheksembay, Kairkhan Kanapiyev, Arman Akshaganov, Kamila Karbayeva.
 
 | Lead | Name |
 |---|---|
